@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Integra AI – AI Web Solutions for Local Business, SaaS & E‑Commerce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ ="description"
+        content="Integra AI builds AI-powered web experiences for local businesses, SaaS, and e‑commerce: chatbots, personalization, automation, and analytics." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111827;
+      background: #020617;
+    }
+    header, section {
+      padding: 4rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: flex-start;
+      color: #e5e7eb;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      width: 100%;
+    }
+    nav a.logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+    nav .links a {
+      margin-left: 1.5rem;
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav .links a:hover { color: #e5e7eb; }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .hero-grid { grid-template-columns: 3fr 2fr; }
+    }
+    h1 {
+      font-size: clamp(2.3rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: #f9fafb;
+    }
+    p.lead {
+      font-size: 1.05rem;
+      color: #9ca3af;
+      max-width: 34rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #22c55e33;
+      background: #020617;
+      color: #22c55e;
+      font-size: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #020617;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 1.2rem;
+    }
+    .btn-primary:hover { background: #16a34a; }
+    .btn-secondary {
+      margin-left: 0.75rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .tagline {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 0.75rem;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    @media (min-width: 800px) {
+      .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .card {
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+      background: #020617;
+      padding: 1.5rem;
+      color: #e5e7eb;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      color: #f9fafb;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    ul.process {
+      list-style: none;
+      margin-top: 0.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    ul.process li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    ul.process span.step {
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .services-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (min-width: 900px) {
+      .services-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .service-item {
+      border-radius: 1rem;
+      border: 1px solid #1f2937;
+      padding: 1.1rem 1.3rem;
+      background: #020617;
+    }
+    .service-item h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: #e5e7eb;
+    }
+    .service-item p {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+      max-width: 420px;
+      margin-top: 1rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+    input:focus, textarea:focus {
+      outline: 1px solid #22c55e;
+      border-color: #22c55e;
+    }
+    label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    footer {
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid #111827;
+      background: #020617;
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <nav>
+      <a href="#top" class="logo">Integra AI</a>
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <div class="badge">AI web solutions for local business, SaaS & e‑commerce</div>
+        <h1>Integrate AI into your website, without rebuilding everything.</h1>
+        <p class="lead">
+          Integra AI helps local businesses, SaaS products, and e‑commerce brands turn ordinary
+          websites into intelligent, revenue‑driving experiences with chatbots, personalization,
+          automation, and predictive analytics.
+        </p>
+        <a href="#contact" class="btn-primary">Book a free strategy call</a>
+        <a href="#services" class="btn-secondary">Explore services</a>
+        <p class="tagline">
+          From idea to deployed AI agents – integrated with the tools you already use.
+        </p>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>What Integra AI does for your site</h3>
+          <p>
+            We plug AI into your existing web stack to capture more revenue, cut support load,
+            and automate repetitive work.
+          </p>
+          <ul style="margin-top:1rem; font-size:0.85rem; color:#9ca3af; list-style:disc; padding-left:1.1rem;">
+            <li>AI‑powered chatbots & virtual agents</li>
+            <li>Personalized search & product recommendations</li>
+            <li>AI‑driven email, SEO, and on‑site optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <h2 class="section-title">AI Services for Modern Websites</h2>
+    <p class="section-sub">
+      A full suite of AI capabilities tailored for local businesses, SaaS, and e‑commerce.
+      Start small with one feature or roll out a complete AI layer across your site.
+    </p>
+
+    <div class="services-list">
+      <div class="service-item">
+        <h3>AI‑Powered Chatbots & Virtual Agents</h3>
+        <p>
+          Always‑on support and sales agents trained on your FAQs, policies, and product data
+          to answer questions, qualify leads, and route conversations.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>Personalized Product Recommendations & Search</h3>
+        <p>
+          Show the right products and content to each visitor using behavior‑based
+          recommendations and AI‑enhanced site search.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>AI‑Generated Content & Product Descriptions</h3>
+        <p>
+          Generate on‑brand product descriptions, landing page copy, and blog drafts at scale,
+          then keep everything consistent and up to date.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>Intelligent Customer Support Automation</h3>
+        <p>
+          Deflect tickets with automated FAQs, triage and tagging, and smart routing into
+          your helpdesk tools to keep teams focused on complex issues.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>AI Site Optimization & A/B Testing</h3>
+        <p>
+          Use AI to suggest test ideas, optimize headlines, and analyze user behavior so your
+          site continuously improves conversions.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>Fraud Detection & Security Integrations</h3>
+        <p>
+          Detect unusual patterns, risky transactions, and suspicious behavior with AI‑powered
+          checks integrated into your existing systems.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>AI Email & Marketing Automation</h3>
+        <p>
+          Connect your website to AI‑driven email and messaging flows that tailor campaigns
+          to user behavior, lifecycle stage, and intent.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>Predictive Analytics & Inventory Management</h3>
+        <p>
+          Forecast demand, identify best‑selling products, and optimize stock levels using
+          predictive models built on your historical data.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>AI‑Driven SEO & Content Optimization</h3>
+        <p>
+          Audit your content, suggest topics, and optimize pages for search engines and users
+          using AI‑assisted research and on‑page improvements.
+        </p>
+      </div>
+      <div class="service-item">
+        <h3>Custom AI Agents & Workflow Automation</h3>
+        <p>
+          Design custom agents and automations that tie together your CRM, helpdesk, store,
+          and internal tools into a single intelligent workflow.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <h2 class="section-title">How We Work with You</h2>
+    <p class="section-sub">
+      A lean, collaborative process designed for busy founders, marketing teams, and store owners.
+    </p>
+    <ul class="process">
+      <li>
+        <span class="step">1</span>
+        <div>
+          <strong>Discovery & Use‑Case Mapping</strong><br />
+          <span style="font-size:0.9rem; color:#9ca3af;">
+            We understand your business, tech stack, and goals, then identify high‑impact AI
+            use cases for your website and workflows.
+          </span>
+        </div>
+      </li>
+      <li>
+        <span class="step">2</span>
+        <div>
+          <strong>Design, Integration & Build</strong><br />
+          <span style="font-size:0.9rem; color:#9ca3af;">
+            We design conversational flows, configure models, and integrate AI into your site,
+            CRM, helpdesk, and marketing tools.
+          </span>
+        </div>
+      </li>
+      <li>
+        <span class="step">3</span>
+        <div>
+          <strong>Launch, Training & Optimization</strong><br />
+          <span style="font-size:0.9rem; color:#9ca3af;">
+            We launch, train your team, monitor performance, and iterate to increase revenue,
+            reduce support load, and improve UX.
+          </span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Let’s integrate AI into your website</h2>
+    <p class="section-sub">
+      Share a bit about your business, your current website, and where you think AI can help.
+      Integra AI will reply with ideas and next steps within 1 business day.
+    </p>
+
+    <form action="https://formspree.io/f/mblnnwzz" method="POST">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your name" required />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="_replyto" type="email" placeholder="you@example.com" required />
+      </div>
+      <div>
+        <label for="company">Company / Website</label>
+        <input id="company" name="company" type="text" placeholder="yourcompany.com" />
+      </div>
+      <div>
+        <label for="type">Business Type</label>
+        <input id="type" name="type" type="text"
+               placeholder="Local business, SaaS, e‑commerce, or other" />
+      </div>
+      <div>
+        <label for="message">What do you want AI to do?</label>
+        <textarea id="message" name="message" rows="4"
+          placeholder="Describe your current site, tools (Shopify, WordPress, custom, etc.), and the AI features you’re interested in."></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Send message to Integra AI</button>
+    </form>
+
+    <p class="tagline" style="margin-top:1rem;">
+      Or email us directly at <strong>hello@yourdomain.com</strong>
+    </p>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Integra AI. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
